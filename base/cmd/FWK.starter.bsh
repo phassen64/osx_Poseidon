@@ -293,7 +293,7 @@ function f_ini_gui_DE_cinnamon() {
 #   ===========================================================================
 
 function f_vcs_init() {
-    sVCS=$v_GIT_repository_Poseidon
+    sVCS=$v_GIT_repo_Poseidon
     echo "* git cloning :['$sVCS']"
     pushd $v_VCS
     ls
