@@ -469,7 +469,8 @@ function f_fwk_alias_set(){
     alias +gcc='gcc -std=c89 -Wall -Werror'
     alias +g++='g++ -Wall -Werror'
 	#   =:= m:remove
-    alias +rm='rm -rf'
+    alias +rm='rm -f'
+    alias +rmdir='rm -rf'
     #   s:  tools
     alias +dfree='df -h'       # disk free
     alias +mfree='free -h'     # memory free
