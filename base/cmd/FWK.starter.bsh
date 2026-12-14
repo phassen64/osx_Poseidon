@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #  	***************************************************************************
-#   Starter Debian13	dtm :[2026-10-19].vcs
+#   Starter Debian13	dtm :[2026-12-14] vcs=:'osxPoseidon'
 #  	***************************************************************************
 
 #   encoding.UTF8:
@@ -61,6 +61,7 @@ function f_ini_helper() {
 	sudo apt-get install duf		# 	:df
     sudo apt-get install emacs
     sudo apt-get install eza		#	:ls
+	sudo apt-get install gh         #   GitHub CLI !CRQ-261214
 	sudo apt-get install git
 	sudo apt-get install gping		#	graphical :ping
 	sudo apt-get install htop btop	#	:top
@@ -292,7 +293,7 @@ function f_ini_gui_DE_cinnamon() {
 #   ===========================================================================
 
 function f_vcs_init() {
-    sVCS='https://github.com/phassen64/osx_poseidon.git'
+    sVCS=$v_GIT_repository_Poseidon
     echo "* git cloning :['$sVCS']"
     pushd $v_VCS
     ls
@@ -300,8 +301,17 @@ function f_vcs_init() {
     popd
 }
 
-function f_vcs_get() {
-    sVCS='https://github.com/phassen64/osx_poseidon.git'
+function f_vcs_get_fwkPoseidon() {
+    sVCS=$v_GIT_repo_Poseidon
+    echo "* git cloning :['$sVCS']"
+    pushd $v_VCS
+    ls
+    git clone "$sVCS"
+    popd
+}
+
+function f_vcs_get_urlHermes() {
+    sVCS=$v_GIT_repo_Hermes
     echo "* git cloning :['$sVCS']"
     pushd $v_VCS
     ls
@@ -430,6 +440,11 @@ function f_fwk_alias_set(){
     alias +cdz=+cdcpp
     alias +cdw='cd $v_FWK_dirTutor/wps && pwd'
     alias +cdwps=+cdw
+	#   =:= m:cd.webmaster
+    alias +cdhtm='cd $HOME/public_html'
+    alias +cdhtm2='cd $v_HTM'
+    alias +cdhtm='cd $HOME/public_html/VCS'
+
 	#   =:= m:run.tutor
     alias +runB='pushd "$v_FWK_dirTutor/bsh";./run_bsh.bsh;popd'
     alias +runC='pushd "$v_FWK_dirTutor/c89";./run_c89.bsh;popd'
@@ -508,9 +523,15 @@ function f_fwk_environment_show() {
 }
 
 function f_fwk_vcs_getClone() {
-    f_vcs_get
+    local iVcs=$1
+    if [ $iVcs == 1 ]; then
+        f_vcs_get_fwkPoseidon
+    elif [ $iVcs == 2 ]; then
+        f_vcs_get_urlHermes
+    else
+        echo "use parameter 1|2"
+    fi
 }
-
 
 #   ===========================================================================
 #  	m:  F.library
@@ -556,12 +577,19 @@ function f_fwk_variable_define () {
     v_DIR=$v_USR_dirDocRoot/workshop
     v_USR_dirWorkshop=$v_DIR && export v_USR_dirWorkshop
 
+    #   repsitiory of GitHub
+    v_GIT_repo_Poseidon='https://github.com/phassen64/osx_poseidon.git'
+    v_GIT_repo_Hermes='https://github.com/phassen64/url_Hermes.git'
+
     #   dir.VCS
     v_VCS=$HOME/VCS  && export v_VCS
 
     #   dir.repo.FWK
     v_FWK=$v_VCS/fwk && export v_FWK
     v_VCS_fwk=$v_VCS/fwk/base && export v_VCS_fwk
+
+    #   dir.repo.URL  (local Apache Webmaster)
+    v_HTM=$HOME/public_html && export v_HTM
 
     #   dir.fwk.cmd
     v_DIR=$v_VCS_fwk/cmd
