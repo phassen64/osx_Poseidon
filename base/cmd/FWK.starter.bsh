@@ -440,10 +440,9 @@ function f_fwk_alias_set(){
     alias +cdz=+cdcpp
     alias +cdw='cd $v_FWK_dirTutor/wps && pwd'
     alias +cdwps=+cdw
-	#   =:= m:cd.webmaster
-    alias +cdhtm='cd $HOME/public_html'
-    alias +cdhtm2='cd $v_HTM'
-    alias +cdhtm='cd $HOME/public_html/VCS'
+	#   =:= m:cd.webmaster  ApacheWebmaster
+    alias +cdsvr='cd $v_SVR_root'
+    alias +cdsvrPub='cd $v_SVR_pubHome'
 
 	#   =:= m:run.tutor
     alias +runB='pushd "$v_FWK_dirTutor/bsh";./run_bsh.bsh;popd'
@@ -472,10 +471,10 @@ function f_fwk_alias_set(){
 	#   =:= m:remove
     alias +rm='rm -rf'
     #   s:  tools
-    alias   +dfree='df -h'       # disk free
-    alias   +mfree='free -h'     # memory free
-    alias   +hi='history'     # bsh>!4711 # calls hisEntry '4711'
-    alias   +ip='ifconfig'
+    alias +dfree='df -h'       # disk free
+    alias +mfree='free -h'     # memory free
+    alias +hi='history'     # bsh>!4711 # calls hisEntry '4711'
+    alias +ip='ip a'
 	#   =:= m:misc
     alias +reboot='f_env_reboot'
     #   echo "f:aliasSet:END"
@@ -573,6 +572,7 @@ function f_fwk_variable_define () {
     #   dir.DocRoot
     v_USR_dirDocRoot=$HOME/Documents && export v_USR_dirDocRoot
 
+
     #   workshop
     v_DIR=$v_USR_dirDocRoot/workshop
     v_USR_dirWorkshop=$v_DIR && export v_USR_dirWorkshop
@@ -588,8 +588,9 @@ function f_fwk_variable_define () {
     v_FWK=$v_VCS/fwk && export v_FWK
     v_VCS_fwk=$v_VCS/fwk/base && export v_VCS_fwk
 
-    #   dir.repo.URL  (local Apache Webmaster)
-    v_HTM=$HOME/public_html && export v_HTM
+    #  Apache Webmaster
+    v_SVR_root='/var/www/html' && export v_SVR_root
+    v_SVR_pubHome="$HOME/public_html" && export v_SVR_pubHome
 
     #   dir.fwk.cmd
     v_DIR=$v_VCS_fwk/cmd
