@@ -313,10 +313,10 @@ function f_vcs_get_fwkPoseidon() {
 function f_vcs_get_urlHermes() {
     sVCS=$v_GIT_repo_Hermes
     echo "* git cloning :['$sVCS']"
-    pushd $v_VCS
-    ls
+    #   pushd $v_VCS
+    pwd
     git clone "$sVCS"
-    popd
+    #   popd
 }
 
 function f_vcs_config() {
@@ -408,6 +408,7 @@ function f_fwk_alias_get() {
 function f_fwk_alias_set(){
     #   echo "f:aliasSet:BEG"
 	#   =:= m:alias
+    alias +alias='alias'
     alias +aliGet='f_fwk_alias_get'
     alias +aliSet='f_fwk_alias_set; alias | grep +';
 	#   =:= m:go
@@ -442,7 +443,14 @@ function f_fwk_alias_set(){
     alias +cdwps=+cdw
 	#   =:= m:cd.webmaster  ApacheWebmaster
     alias +cdsvr='cd $v_SVR_root'
-    alias +cdsvrPub='cd $v_SVR_pubHome'
+    alias +cdsvrPub='cd $v_SVR_public'
+    alias +cdsvrWrk='cd $v_SVR_public/vcs/root'
+
+    #   display osInfo
+    alias +dsk='df -h'      # disk free
+    alias +mem='free -h'    # memory free
+    alias +pkg='dpkg -l'    # display packages
+    alias +ver='apt list --installed' # package & version
 
 	#   =:= m:run.tutor
     alias +runB='pushd "$v_FWK_dirTutor/bsh";./run_bsh.bsh;popd'
@@ -472,10 +480,9 @@ function f_fwk_alias_set(){
     alias +rm='rm -f'
     alias +rmdir='rm -rf'
     #   s:  tools
-    alias +dfree='df -h'       # disk free
-    alias +mfree='free -h'     # memory free
     alias +hi='history'     # bsh>!4711 # calls hisEntry '4711'
     alias +ip='ip a'
+    alias +wez='flatpak run org.wezfurlong.wezterm'
 	#   =:= m:misc
     alias +reboot='f_env_reboot'
     #   echo "f:aliasSet:END"
@@ -533,8 +540,39 @@ function f_fwk_vcs_getClone() {
     fi
 }
 
+function f_fwk_wez_download() {
+    local sKey='https://apt.fury.io/wez/gpg.key'
+    local sGpg='/usr/share/keyrings/wezterm-fury.gpg'
+    sudo apt update && sudo apt install -y curl gpg
+    curl -fsSL $sKey | sudo gpg --yes --dearmor -o $sGpg
+}
+
+function f_fwk_wez_apply() {    # add repo
+    local sVal='deb [signed-by=/usr/share/keyrings/wezterm-fury.gpg] https://apt.fury.io/wez/ * *'
+    local sObj='/etc/apt/sources.list.d/wezterm.list'
+    local sGpg='/usr/share/keyrings/wezterm-fury.gpg'
+    echo $sVal | sudo tee "$sObj"
+    sudo chmod 644 "$sGpg"
+}
+
+function f_fwk_wez_install() {
+   sudo apt update && sudo apt install -y "wezterm"
+}
+
+function f_fwk_apache_restart() {
+    systemctl restart apache2
+}
+
+function f_fwk_apache_userDir() {
+    sudo a2enmod userdir
+    f_fwk_apache_restart
+}
+
+
 #   ===========================================================================
 #  	m:  F.library
+
+
 #   ===========================================================================
 
 function f_fwk_info() {
@@ -591,7 +629,7 @@ function f_fwk_variable_define () {
 
     #  Apache Webmaster
     v_SVR_root='/var/www/html' && export v_SVR_root
-    v_SVR_pubHome="$HOME/public_html" && export v_SVR_pubHome
+    v_SVR_public="$HOME/public_html" && export v_SVR_public
 
     #   dir.fwk.cmd
     v_DIR=$v_VCS_fwk/cmd
@@ -633,6 +671,9 @@ function f_fwk_isDirectory {
     return $bRc
 }
 
+function f_fwk_restart {
+    systemctl restart apache2
+}
 
 #   ===========================================================================
 #  	m:  F.tools
