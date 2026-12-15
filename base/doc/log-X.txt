@@ -725,7 +725,7 @@ $<
     Tell VS Code to listen to physical keys (keyCode) rather
         than layout-resolved characters (code).
     Open settings.json in VS Code
-    (Ctrl + Shift + P "->"
+    (Ctrl + Shift + P $\rightarrow$
         Preferences: Open User Settings (JSON)).
         Add or update this line:
 
@@ -736,7 +736,7 @@ $<
     1.  open gui::VsCode
     2.  key:CTRL + key:SHIFT + key:'P'
     3.  goto "Preferences: Open User Settings (JSON)".
-    4.  enter "keyboard.dispatch": "keyCode"
+    4.  enter "keyboard.dispatch": "keyCode
 
 +   VsCode settings.JSON location
     dir:    '/home/peter/.config/Code/User'
@@ -833,109 +833,146 @@ https://de.wikipedia.org/wiki/Unicodeblock_Griechisch_und_Koptisc    !$@€ƒ„
     try z99 none
 
 
-### !date:<2026-10-18>:So 
+### !date:<2026-11-01>:Di 
 
-+   new fwk mit base & public dir 
++   install maria DB 
+    $   sudo apt install mariadb-server mariadb-client galera-4
+    $   sudo mariadb-secure-installation
+        usr:'root'
+        pwd:'!sql'
+    $   systemctl status mariadb
 
-+   update 
-    vm  : 
-        tron3-d13x-385H, 
-        tron3-d13x-430W, 
-        tron1-d13x-830H 
-        gce-eros
++   install phpMyAdmin & phpLiteAdmin
 
-+   tutorCpp fix errors 
-    scratchFiles
-    STL shuffle
++   issue
+    Since twig/twig 3.21: Method "Twig\Parser::getExpressionParser()" 
+        is deprecated, use "parseExpression()" instead.
+    Hello, I was faced with a lot of messages like "Since twig/twig 3.21: 
+        Method "Twig\Parser::getExpressionParser()" is deprecated, 
+            use "parseExpression()" instead." 
+    after doing a fresh install of phpmyadmin 5.2.2 using 
+        "apt install phpmyadmin" on Debian 13. 
+    For the benefit of others dealing with this issue, 
+        I'd like to add that the file TransTokenParser.php 
+    can be found in /usr/share/php/PhpMyAdmin/Twig/Extensions/TokenParser 
+        and changing the three instances 
+            of $this->parser->getExpressionParser()->parseExpression(); 
+            to $this->parser->parseExpression(); 
+    does fix the issue.
+
++   where is php located
+    $   which php 
+    $<  /usr/bin/php
     
-+   aktuelles git holen 
-    $   +cdfwk
-    $   git pull
+### !date:<2026-12-14>:Mo 
 
-+   read git config 
-    $   git config --list
++   upgrade 
+    $>  sudo apt upgrade
 
-+   Add --show-origin to see which configuration file 
-        (system, global, or local) defines each setting:
-    $   git config --list --show-origin
-
-
-+   Local (Current repository only: .git/config)
-    $   git config --local --list
-
-+   Global (Current system user: ~/.gitconfig or ~/.config/git/config)
-    $   git config --global --list
-
-+   System (All users on the machine: /etc/gitconfig)
-    $   git config --system --list
-
-
-
-+   To prevent Git from automatically converting line endings 
-    (LF vs. CR+LF) on checkout or commit, 
-        configure the core.autocrlf setting to false.
-
-    Step 1: Change Your Git Configuration
-        Run the following command to disable automatic 
-            line ending conversion for your user profile:
-
-    $   git config --global core.autocrlf false
++   install github cli
+    $>  sudo apt update 
+    $>  sudo apt install gh 
+    $<  fails
     
-    To apply this change only to your current repository, run:
-    $   git config --local core.autocrlf false
++   vcs is 
+    https://github.com/phassen64/url_Hermes.git
+
++   GitHub CLI 
+    $>  gh auth login 
+    *   Browser validieren 
+    $>  gh repo clone 'https://github.com/phassen64/url_Hermes.git'
+
++   update FWK osxPoseidon
+
++   To host your website on Debian Linux with Apache, 
+    install apache2, place your site files in /var/www/html 
+        (or a virtual host folder), and enable the site.
+
++   as root 
+    root$   cd /var/www/html
+    root$   cp -r /home/peter/VCS/url_Hermes .
+    root$   mv url_Hermes vcs   * rename
+
++   copy and clear
+    /home/peter/VCS/url_Hermes/root
+
++   [15:20:35]::[public_html] $ chmod 711 ~
+    [15:20:50]::[public_html] $ chmod 755 ~/public_html
++   [15:21:08]::[public_html] $ chmod 644 ~/public_html/index.html 
++   [15:21:20]::[public_html] $ pwd
 
 
-+   To ensure that every developer working on the repository 
-        preserves line endings exactly as written (regardless of their individual global settings), add a .gitattributes file to the root of your repository:
+https://unix.stackexchange.com/questions/30673/how-do-i-create-web-pages-in-my-home-directory-and-have-the-web-server-serve-the
 
-    Create or open the .gitattributes file in the root of your 
-        project directory.
+15:20:35]::[public_html] $ chmod 711 ~
+[15:20:50]::[public_html] $ chmod 755 ~/public_html
+[15:21:08]::[public_html] $ chmod 644 ~/public_html/index.html 
+[15:21:20]::[public_html] $ pwd
 
-    Add the following line to disable standard text normalization:
+    Then put whatever web stuff you want to make available 
+        under ~/public_html, and then it should be acccessible 
+    from http://servername/~username.
 
-    * -text
-
-    $   git add .gitattributes
-    $   git commit -m "Configure Git to leave line endings untouched"
-
-
-### !date:<2026-10-19>:Mo 
-
-+   update converter 
-    f_fwk_converter_unix2dos && 
-    f_fwk_converter_dos2unix
++   enable local apache and my local website
+    $>  sudo a2enmod userdir
+    $>  systemctl restart apache2
+    $>  run in browser    
+        http://localhost/~peter/
     
-+   remove all BOM's 
+/home/peter/VCS/url_Hermes
 
-    # In-place removal on a single file
-        $   sed -i '1s/^\xEF\xBB\xBF//' filename.txt
++   server root is at:
+    ROOT is at:
+    <<< $__SERVER[DOCUMENT_ROOT] := [/var/www/html]
 
-    # In-place removal on all .txt files in current directory
-        $   sed -i '1s/^\xEF\xBB\xBF//' *.txt
++   STATUS 
+    Es geht nicht PHP local
+        localhost/~peter/info.php
 
-+   Code has ALTGR problem
++   grant access to WebServer 
+    sudo usermod -aG www-data $USER
+    sudo chown -R www-data:www-data /var/www/html
+    sudo chmod -R 2775 /var/www/html
 
-+   polizei Nürnberg Mitte
-    0911-21126115
++   change Apache Conf for PHP -
+    enable public /home/peter/public_html
+    root$>  nano /etc/apache2/mods-enabled/php8.4.conf
+            * comment last lines
 
++   Achtung: 
+    /home/peter/public_html <> ServerRoot !
+    => andere Lage von ROOT.inc.php bzw des VCS
+    $__SERVER[DOCUMENT_ROOT][24/39] := [/var/www/html]
+    $__SERVER[CONTEXT_DOCUMENT_ROOT][27/39] := [/home/peter/public_html]
 
-### !date:<2026-10-24>:Sa
++   purge apache
+    sudo apt-get purge apache2 
+    sudo apt-get install apache2 sudo service apache2 
+    sudo apt install phpmyadmin
     
-*   try
-    $   git config --global credential.helper manager
++   check php 
+    $   php -v
+    $<  PHP 8.4.28 (cli) (built: Nov 18 2026 10:55:31) (NTS)
+    Copyright (c) The PHP Group
+    Built by Debian
+    Zend Engine v4.4.28, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.28, Copyright (c), by Zend Technologies
 
-?   Wo steht git global ?
-    <   $HOME/.gitconfig
++   repair php 
+    https://gemini.google.com/app/03f5c2975366c55f?hl=de
 
-*   Editieren von Git Global
-    $   git config --global --edit
+### !date:<2026-12-15>:Di 
 
++   install kitty terminal and run
+    $ sudo apt install kitty
+    $ kitty
+    
++   https://wezterm.org/install/linux.html
+    $ flatpak install flathub org.wezfurlong.wezterm
+    $ flatpak run org.wezfurlong.wezterm
+    $ alias +wezterm='flatpak run org.wezfurlong.wezterm'
 
-### !date:<2026-11-01>:No 
++   in ROOT.inc.php wird statisch 'peter' verwendet -
+    sicherer als Apache anzupassen 
 
-
-+   pwsh tutor test
-    $   +cdw
-    $   +w helloPowerShell.ps1 
-
-
++   anstelle von pma ist nur /localhost/phpMyAdmin möglich....
