@@ -191,28 +191,6 @@ https://unix.stackexchange.com/questions/30673/how-do-i-create-web-pages-in-my-h
 <<< xpr::tron3-s22e104H::STATUS=done.
 
 
-+   Personal Access Token 
-    Create a Personal Access Token on GitHub
-    Log in to GitHub in your browser.
-    Click your profile picture (top right) and go to Settings.
-    In the left sidebar, scroll down and click Developer settings.
-    Click Personal access tokens → Tokens (classic).
-    Click Generate new token → Generate new token (classic).
-    Give it a note (e.g., gh-cli), 
-        choose an expiration, and check the following required scopes:
-    repo
-    read:org
-    workflow (optional, if you manage GitHub Actions)
-    Click Generate token at the bottom.
-    Copy the token immediately (it starts with ghp_). 
-        You won't be able to see it again.
-        
-+   Access inside D13x
-    Press Enter to open github.com in your browser.
-    First copy your one-time code: 3B2B-0B24
-    If a browser doesn't open automatically (common on headless Debian servers or SSH sessions), simply copy the URL        https://github.com/login/device
-    and open it in a browser on your computer or phone.
-
 
 >>> xpr::tron3-d13x430W <2026-12-28>
     +   +cdvcs 
