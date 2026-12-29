@@ -206,8 +206,7 @@ https://unix.stackexchange.com/questions/30673/how-do-i-create-web-pages-in-my-h
     Click Generate token at the bottom.
     Copy the token immediately (it starts with ghp_). 
         You won't be able to see it again.
-
-
+        
 +   Access inside D13x
     Press Enter to open github.com in your browser.
     First copy your one-time code: 3B2B-0B24
