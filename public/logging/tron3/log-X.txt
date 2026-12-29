@@ -1,0 +1,291 @@
+﻿###############################################################################
+--- !log.2026.Debian.Linux.tron3
+###############################################################################
+
+#   encoding.UTF8:
+    !@€ƒ„…†‡ˆ‰Š‹ŒŽ +‘“”•—™š›œžŸ+¡¢£¤¥¦§¨©«¬®°±²³µ¶·¹º»¼½¾¿ÄÖÜÑ×ØÞßäæçîðñôö÷üýþÿ
+
+
+
+### !date:<2026-11-01>:Di 
+
++   install maria DB 
+    $   sudo apt install mariadb-server mariadb-client galera-4
+    $   sudo mariadb-secure-installation
+        usr:'root'
+        pwd:'!sql'
+    $   systemctl status mariadb
+
++   install phpMyAdmin & phpLiteAdmin
+
++   issue
+    Since twig/twig 3.21: Method "Twig\Parser::getExpressionParser()" 
+        is deprecated, use "parseExpression()" instead.
+    Hello, I was faced with a lot of messages like "Since twig/twig 3.21: 
+        Method "Twig\Parser::getExpressionParser()" is deprecated, 
+            use "parseExpression()" instead." 
+    after doing a fresh install of phpmyadmin 5.2.2 using 
+        "apt install phpmyadmin" on Debian 13. 
+    For the benefit of others dealing with this issue, 
+        I'd like to add that the file TransTokenParser.php 
+    can be found in /usr/share/php/PhpMyAdmin/Twig/Extensions/TokenParser 
+        and changing the three instances 
+            of $this->parser->getExpressionParser()->parseExpression(); 
+            to $this->parser->parseExpression(); 
+    does fix the issue.
+
++   where is php located
+    $   which php 
+    $<  /usr/bin/php
+    
+### !date:<2026-12-14>:Mo 
+
++   upgrade 
+    $>  sudo apt upgrade
+
++   install github cli
+    $>  sudo apt update 
+    $>  sudo apt install gh 
+    $<  fails
+    
++   vcs is 
+    https://github.com/phassen64/url_Hermes.git
+
++   GitHub CLI 
+    $>  gh auth login 
+    *   Browser validieren 
+    $>  gh repo clone 'https://github.com/phassen64/url_Hermes.git'
+
++   update FWK osxPoseidon
+
++   To host your website on Debian Linux with Apache, 
+    install apache2, place your site files in /var/www/html 
+        (or a virtual host folder), and enable the site.
+
++   as root 
+    root$   cd /var/www/html
+    root$   cp -r /home/peter/VCS/url_Hermes .
+    root$   mv url_Hermes vcs   * rename
+
++   copy and clear
+    /home/peter/VCS/url_Hermes/root
+
++   [15:20:35]::[public_html] $ chmod 711 ~
+    [15:20:50]::[public_html] $ chmod 755 ~/public_html
++   [15:21:08]::[public_html] $ chmod 644 ~/public_html/index.html 
++   [15:21:20]::[public_html] $ pwd
+
+
+https://unix.stackexchange.com/questions/30673/how-do-i-create-web-pages-in-my-home-directory-and-have-the-web-server-serve-the
+
+15:20:35]::[public_html] $ chmod 711 ~
+[15:20:50]::[public_html] $ chmod 755 ~/public_html
+[15:21:08]::[public_html] $ chmod 644 ~/public_html/index.html 
+[15:21:20]::[public_html] $ pwd
+
+    Then put whatever web stuff you want to make available 
+        under ~/public_html, and then it should be acccessible 
+    from http://servername/~username.
+
++   enable local apache and my local website
+    $>  sudo a2enmod userdir
+    $>  systemctl restart apache2
+    $>  run in browser    
+        http://localhost/~peter/
+    
+/home/peter/VCS/url_Hermes
+
++   server root is at:
+    ROOT is at:
+    <<< $__SERVER[DOCUMENT_ROOT] := [/var/www/html]
+
++   STATUS 
+    Es geht nicht PHP local
+        localhost/~peter/info.php
+
++   grant access to WebServer 
+    sudo usermod -aG www-data $USER
+    sudo chown -R www-data:www-data /var/www/html
+    sudo chmod -R 2775 /var/www/html
+
++   change Apache Conf for PHP -
+    enable public /home/peter/public_html
+    root$>  nano /etc/apache2/mods-enabled/php8.4.conf
+            * comment last lines
+
++   Achtung: 
+    /home/peter/public_html <> ServerRoot !
+    => andere Lage von ROOT.inc.php bzw des VCS
+    $__SERVER[DOCUMENT_ROOT][24/39] := [/var/www/html]
+    $__SERVER[CONTEXT_DOCUMENT_ROOT][27/39] := [/home/peter/public_html]
+
++   purge apache
+    sudo apt-get purge apache2 
+    sudo apt-get install apache2 sudo service apache2 
+    sudo apt install phpmyadmin
+    
++   check php 
+    $   php -v
+    $<  PHP 8.4.28 (cli) (built: Nov 18 2026 10:55:31) (NTS)
+    Copyright (c) The PHP Group
+    Built by Debian
+    Zend Engine v4.4.28, Copyright (c) Zend Technologies
+    with Zend OPcache v8.4.28, Copyright (c), by Zend Technologies
+
++   repair php 
+    https://gemini.google.com/app/03f5c2975366c55f?hl=de
+
+### !date:<2026-12-15>:Di 
+
++   install kitty terminal and run
+    $ sudo apt install kitty
+    $ kitty
+    
++   https://wezterm.org/install/linux.html
+    $ flatpak install flathub org.wezfurlong.wezterm
+    $ flatpak run org.wezfurlong.wezterm
+    $ alias +wezterm='flatpak run org.wezfurlong.wezterm'
+
++   in ROOT.inc.php wird statisch 'peter' verwendet -
+    sicherer als Apache anzupassen 
+
++   anstelle von pma ist nur /localhost/phpMyAdmin möglich....
+
+
+### !date:<2026-12-27>:So 
+
++   PDO ready 
+    Kapitel 18 MySql
+
+### !date:<2026-12-28>:Mo 
+
+
+>>> xpr::tron3-d13x385H <2026-12-28>
+    +   open midnight commander MC   
+    +   open bash & clone new repo 
+        $>  +cdtmp
+        $>  f_vcs_get_urlHermes     * gitClone
+        $>  pwd
+        $<  /home/peter/Documents/temp     
+    +   show public ApacheDir
+        $>  ls $v_SVR_public
+        $>  pwd 
+        $<  /home/peter/public_html        
+    +   rename old vcs dir 
+        $>  cd $v_SVR_public
+        $>  mv vcs vcs.old         
+    +   move new clone to vcs 
+        $>  +cdtmp
+        $>  mv url_Hermes /home/peter/public_html/vcs    
+    +   test RWK PDO 
+        <   OK    
+<<< xpr::tron3-d13x385H::STATUS=done.
+
+    
+>>> xpr::tron3-s22e104H <2026-12-28>
+    +   starten 
+    +   GitHub
+    +   neue PHP ini - extend to PDO 
+    +   store ini in repo 
+    +   windows updates    
+<<< xpr::tron3-s22e104H::STATUS=done.
+
+
++   Personal Access Token 
+    Create a Personal Access Token on GitHub
+    Log in to GitHub in your browser.
+    Click your profile picture (top right) and go to Settings.
+    In the left sidebar, scroll down and click Developer settings.
+    Click Personal access tokens → Tokens (classic).
+    Click Generate new token → Generate new token (classic).
+    Give it a note (e.g., gh-cli), 
+        choose an expiration, and check the following required scopes:
+    repo
+    read:org
+    workflow (optional, if you manage GitHub Actions)
+    Click Generate token at the bottom.
+    Copy the token immediately (it starts with ghp_). 
+        You won't be able to see it again.
+
+    myToken 
+    <   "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"
+
+
++   Access inside D13x
+    Press Enter to open github.com in your browser.
+    First copy your one-time code: 3B2B-0B24
+    If a browser doesn't open automatically (common on headless Debian servers or SSH sessions), simply copy the URL        https://github.com/login/device
+    and open it in a browser on your computer or phone.
+
+
+>>> xpr::tron3-d13x430W <2026-12-28>
+    +   +cdvcs 
+    +   f_vcs_get * old Repo
+    +   mv fwk fwk.260311   * old
+    +   Auth Failed
+    +   do upgrade 
+        $>  ps aux | grep -iE 'apt|dpkg|unattended'
+        $>  sudo apt upgrade -y
+    +   install GitHub CLI 
+        $>  sudo apt install gh
+    +   Browser login to GitHub with Chrome 
+    +   update Chrome 
+    ?   install GitHub Copilot ?
+    +   $>  gh auth login...
+    +   open https://github.com/login/device
+    +   $>  gh repo clone 'https://github.com/phassen64/url_Hermes.git'
+    +   make public html 
+        $>  cd ~
+        $>  mkdir public_html 
+        $>  chmod 755 ~/public_html
+        $>  echo "<h1>Hello!</h1>" > index.html
+        $>  chmod 644 ~/public_html/index.html 
+    +   enable local apache and my local website
+        $>  sudo a2enmod userdir
+        $>  systemctl restart apache2
+        $>  run in browser    
+            http://localhost/~peter/
+    +   apply vcs urlHermes repo
+    +   update fetch.php
+    +   purge mysql 
+        $   sudo apt purge -y mysql-server mysql-client mysql-common mysql-server-core-* mysql-client-core-* mariadb-server mariadb-client mariadb-common
+    +   clean 
+        $   sudo apt autoremove -y
+        $   sudo apt autoclean
+        $   sudo rm -rf /etc/mysql /var/lib/mysql /var/log/mysql /run/mysqld
+        $   sudo dpkg --configure -a
+        $   sudo apt purge -y mysql-apt-config
+        $   sudo apt update
+    +   install mariaDB 
+        $   sudo apt install mariadb-server -y
+        $   sudo mariadb-secure-installation
+        $   systemctl status mariadb
+    +   restart apache2 
+        $>  systemctl restart apache2
+    +   reinstall brave?
+    +   enable publicHtml 
+        $>  sudo nano /etc/apache2/mods-available/php8.4.conf
+    +   create databases  
+        mit pma && import 
+            s00_CreateAnyDb.sql 
+    +   SQLite 
+        $>  sudo apt update
+        $>  sudo apt install sqlite3 -y
+        $>  sudo apt install php-sqlite3 -y
+        $>  sqlite3 --version
+        $>  sudo mkdir -p /var/www/html/phpliteadmin
+        $>  sudo nano phpliteadmin.config.php   * make one        
+<<< xpr::tron3-d13x430W::STATUS=done.
+
+>>> xpr::tron8 <2026-12-28>
+    +   PDO test
+<<< xpr::tron8::STATUS=done.
+
+>>> xpr::tron1 <2026-12-28>
+    +   PDO test & update sessions 
+<<< xpr::tron1::STATUS=done.
+
+>>> xpr::tron1-d13x-830H <2026-12-28>
+    +   PDO test & update sessions 
+<<< xpr::tron1-d13x-830H::STATUS=done.
+
